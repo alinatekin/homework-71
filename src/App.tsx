@@ -1,10 +1,33 @@
-
+import { Container, Typography } from '@mui/material';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import AdminToolbar from './components/AdminToolbar/AdminToolbar';
+import AdminDishes from './containers/AdminDishes/AdminDishes';
+import NewDish from './containers/NewDish/NewDish';
+import EditDish from './containers/EditDish/EditDish';
 
 const App = () => {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
 
   return (
     <>
-
+      {isAdmin && (
+          <header>
+            <AdminToolbar />
+          </header>
+      )}
+      <main>
+        <Container maxWidth="lg" sx={{ mt: 2 }}>
+          <Routes>
+            <Route path="/" element={<Typography variant="h4">Client side will be here</Typography>} />
+            <Route path="/admin/dishes" element={<AdminDishes />} />
+            <Route path="/admin/dishes/add" element={<NewDish />} />
+            <Route path="/admin/dishes/edit/:id" element={<EditDish />} />
+            <Route path="/admin/orders" element={<Typography variant="h4">Orders will be here</Typography>} />
+            <Route path="*" element={<Typography variant="h4">Not found</Typography>} />
+          </Routes>
+        </Container>
+      </main>
     </>
   )
 };
