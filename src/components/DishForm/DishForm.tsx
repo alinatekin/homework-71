@@ -15,6 +15,8 @@ const emptyState: DishMutation = {
     image: '',
 };
 
+const NO_IMAGE = 'https://static.vecteezy.com/system/resources/thumbnails/004/141/669/small_2x/no-photo-or-blank-image-icon-loading-images-or-missing-image-mark-image-not-available-or-image-coming-soon-sign-simple-nature-silhouette-in-frame-isolated-illustration-vector.jpg';
+
 const DishForm: React.FC<Props> = ({ onSubmit, existingDish, isEdit = false, isLoading = false }) => {
     const [dish, setDish] = useState<DishMutation>(existingDish || emptyState);
 
@@ -80,8 +82,11 @@ const DishForm: React.FC<Props> = ({ onSubmit, existingDish, isEdit = false, isL
                             borderRadius: 1,
                             p: 1
                         }}
-                        src={dish.image || 'https://via.placeholder.com/200x200?text=No+Image'}
+                        src={dish.image || NO_IMAGE}
                         alt="Preview"
+                        onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = NO_IMAGE;
+                        }}
                     />
                 </Grid>
 

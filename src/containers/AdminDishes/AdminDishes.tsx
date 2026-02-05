@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { deleteDish, fetchDishes, selectDishes, selectDishesDeleteLoading, selectDishesFetchLoading } from '../../store/dishesSlice';
 
+const NO_IMAGE = 'https://static.vecteezy.com/system/resources/thumbnails/004/141/669/small_2x/no-photo-or-blank-image-icon-loading-images-or-missing-image-mark-image-not-available-or-image-coming-soon-sign-simple-nature-silhouette-in-frame-isolated-illustration-vector.jpg';
+
 const AdminDishes = () => {
     const dispatch = useAppDispatch();
     const dishes = useAppSelector(selectDishes);
@@ -39,8 +41,11 @@ const AdminDishes = () => {
                             <CardMedia
                                 component="img"
                                 sx={{ width: 100, height: 100, objectFit: 'cover', borderRadius: 1 }}
-                                image={dish.image}
+                                image={dish.image || NO_IMAGE}
                                 alt={dish.title}
+                                onError={(e) => {
+                                    (e.currentTarget as HTMLImageElement).src = NO_IMAGE;
+                                }}
                             />
 
                             <Box sx={{ flexGrow: 1, ml: 2 }}>
