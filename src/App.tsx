@@ -5,6 +5,7 @@ import AdminDishes from './containers/AdminDishes/AdminDishes';
 import NewDish from './containers/NewDish/NewDish';
 import EditDish from './containers/EditDish/EditDish';
 import ClientHome from "./containers/ClientHome/ClientHome.tsx";
+import AdminOrders from "./containers/AdminOrders/AdminOrders.tsx";
 
 const App = () => {
   const location = useLocation();
@@ -24,7 +25,7 @@ const App = () => {
             <Route path="/admin/dishes" element={<AdminDishes />} />
             <Route path="/admin/dishes/add" element={<NewDish />} />
             <Route path="/admin/dishes/edit/:id" element={<EditDish />} />
-            <Route path="/admin/orders" element={<Typography variant="h4">Orders will be here</Typography>} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
             <Route path="*" element={<Typography variant="h4">Not found</Typography>} />
           </Routes>
         </Container>
