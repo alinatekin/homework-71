@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import {useEffect, useState} from 'react';
 import {
     Typography, CircularProgress, Card, CardMedia,
     Box, CardActionArea, Grid, Container, Button, Paper
@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { fetchDishes, selectDishes, selectDishesFetchLoading } from '../../store/dishesSlice';
 import { addDish, selectCartTotal } from '../../store/cartSlice';
 import type {Dish} from "../../types";
+import CheckoutModal from "../../components/CheckoutModal/CheckoutModal";
 
 const NO_IMAGE = 'https://static.vecteezy.com/system/resources/thumbnails/004/141/669/small_2x/no-photo-or-blank-image-icon-loading-images-or-missing-image-mark-image-not-available-or-image-coming-soon-sign-simple-nature-silhouette-in-frame-isolated-illustration-vector.jpg';
 
@@ -15,6 +16,8 @@ const ClientHome = () => {
     const dishes = useAppSelector(selectDishes);
     const loading = useAppSelector(selectDishesFetchLoading);
     const total = useAppSelector(selectCartTotal);
+
+    const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
     useEffect(() => {
         dispatch(fetchDishes());
@@ -66,11 +69,16 @@ const ClientHome = () => {
             >
                 <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Typography variant="h6">Order total: {total} KGS</Typography>
-                    <Button variant="contained" color="primary" disabled={total === 0}>
+                    <Button variant="contained" color="primary" disabled={total === 0} onClick={() => setIsCheckoutOpen(true)}>
                         Checkout
                     </Button>
                 </Container>
             </Paper>
+
+            <CheckoutModal
+                open={isCheckoutOpen}
+                onClose={() => setIsCheckoutOpen(false)}
+                />
         </>
     );
 };
